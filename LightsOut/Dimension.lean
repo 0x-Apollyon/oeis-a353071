@@ -29,7 +29,7 @@ public import Mathlib.Topology.WithTopology
 namespace LightsOut
 open Polynomial Module
 
-instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 noncomputable def P (n : ℕ) : F[X] := path n
 abbrev Quot (n : ℕ) := AdjoinRoot (P n)
