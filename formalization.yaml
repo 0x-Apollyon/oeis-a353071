@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Square Lights Out: nullity modulo four and the nullity-two conjecture (OEIS A353071)"
+  description: >-
+    For the n x n Lights Out operator over F_2 (a cell toggles itself and its
+    orthogonal neighbours inside the board), this project proves in Lean 4 /
+    Mathlib that for every n >= 1 the nullity is 2 modulo 4 exactly when
+    n = 5 (mod 6) and 0 modulo 4 otherwise. Consequently nullity 2 forces
+    n = 6k - 1, the conjecture recorded in OEIS A353071 and stated by W. Boyles
+    (arXiv:2201.03452); in fact it forces n = 5 (mod 12). More sharply, with
+    a = v_2(n+1), the nullity is 2(2^a - 1) modulo 2^(a+2) when 3 divides n+1
+    and 0 otherwise. The proof identifies the nullity with the degree of
+    gcd(P_n(X), P_n(X+1)) for the path polynomials P_n over F_2, factors
+    P_n = X^(2^a - 1) q^(2^(a+1)) by a doubling identity, and pairs the roots
+    x, x+1 of that gcd over an algebraic closure. For odd n the reduction to the
+    board of side u - 1 (n + 1 = 2^a u, u odd) agrees with W. Boyles's
+    published Theorems 3.1 and 4.1 (arXiv:2202.09878); the even case, which
+    those theorems do not cover, and the 2-adic congruence are the additional
+    content. Novelty has not been established: a full literature search and
+    contact with the source author are pending. The maximum-click formulas in
+    OEIS A353071 are not addressed.
+  authors: ["Aditya Manuja"]
+  responsible_maintainers: ["Aditya Manuja"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Most Clicks Problem in Lights Out"
+    authors: ["William Boyles"]
+    id: "arXiv:2201.03452"
+    type: "preprint"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture that every square board of nullity 2 has side
+      6k - 1, recorded in OEIS A353071; Challenge.lean formalizes it as
+      A353071.conjecture, together with three stronger statements. The source
+      gives no proof of the conjecture. The informal root-pairing proof and the
+      Lean development were produced by the AI model GPT-6.3 Astra at the
+      direction of Aditya Manuja; the conversion to Lean's module system and
+      the Palomar packaging were done with Claude Opus 5.5. Novelty has not been
+      established: a full literature search and contact with the source author
+      are pending.
+  - title: "A353071: Maximum number of clicks needed to solve any solvable Lights Out problem on an n X n grid"
+    id: "https://oeis.org/A353071"
+    type: "web post"
+    relationship: "background"
+    note: "Records the nullity-two conjecture as an open conjecture. Nullity is OEIS A159257."
+  - title: "Resolution to Sutner's Conjecture"
+    authors: ["William Boyles"]
+    id: "arXiv:2202.09878"
+    type: "preprint"
+    relationship: "background"
+    note: "Proves d(2n+1) = 2 d(n) + delta(n) with delta(n) = 2 exactly when 3 divides n+1 (Theorems 3.1, 4.1), and cites Sutner's gcd formula (Theorem 2.1). This settles the odd-n part of the reduction; it does not treat even n."
+  - title: "Chebyshev polynomials over finite fields and reversibility of sigma-automata on square grids"
+    authors: ["Markus Hunziker", "Antonio Machiavelo", "Jihun Park"]
+    id: "doi:10.1016/j.tcs.2004.03.031"
+    type: "article"
+    relationship: "background"
+    note: "Polynomial identities for square grids over F_2 of the kind used in the doubling step."
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C50", "11T06", "05C57", "15A03"]
+
+status:
+  scope: "Complete proofs of the nullity-two conjecture and of the three stronger statements, for every positive side length. The maximum-click formulas of OEIS A353071 are not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "A353071.conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "A353071.nullity_mod_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "A353071.nullity_two_mod_twelve"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "A353071.nullity_mod_valuation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: ""
+      prompting_notes: "Produced the informal root-pairing proof and the Lean development, at the direction of the author."
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: ""
+      prompting_notes: "Converted the Lean files to the module system, wrote the Challenge/Solution split, the metadata and the README, and checked the claims numerically for n <= 400."
+  notes: "The author chose the problem, directed the work and checked that it builds. No proof text was written by hand."
+
+fidelity:
+  divergences: >-
+    None for the conjecture: nullity is the dimension of the kernel of the
+    n x n Lights Out operator over F_2 (OEIS A159257), and "n = 6k - 1 for some
+    integer k" is stated as n % 6 = 5 for n >= 1. The three further theorems
+    are stronger statements not in the source.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Machine-checked by Lean's kernel. Independently cross-checked by direct computation of the nullity for n = 1..400. No separate human review of the proof has been performed."
+
+alignment:
+  namespace: "A353071"
+  statements:
+    - source: "arXiv:2201.03452 / OEIS A353071: nullity 2 implies n = 6k - 1"
+      lean: "A353071.conjecture"
+      module: "Challenge"
+      status: "proved"

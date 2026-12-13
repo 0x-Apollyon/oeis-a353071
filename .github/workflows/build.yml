@@ -1,0 +1,28 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        id: lean
+        continue-on-error: true
+      - name: Collect errors
+        if: steps.lean.outcome == 'failure'
+        run: |
+          lake build 2>&1 | grep -E -A6 "error:" > errors.txt || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          head -c 60000 errors.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Check axioms of the main theorems
+        run: |
+          printf 'import Solution\n#print axioms A353071.conjecture\n#print axioms A353071.nullity_mod_four\n#print axioms A353071.nullity_two_mod_twelve\n#print axioms A353071.nullity_mod_valuation\n' > AxiomCheck.lean
+          lake env lean AxiomCheck.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 4

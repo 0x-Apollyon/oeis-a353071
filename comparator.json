@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "A353071.conjecture",
+    "A353071.nullity_mod_four",
+    "A353071.nullity_two_mod_twelve",
+    "A353071.nullity_mod_valuation"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
