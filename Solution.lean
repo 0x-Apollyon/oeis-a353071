@@ -44,7 +44,9 @@ abbrev Board (n : ℕ) := Fin n → Row n
 /-- One-based coordinate extraction with a zero boundary. -/
 def extract {n : ℕ} {V : Type*} [AddCommMonoid V] [Module F V]
     (k : ℕ) : (Fin n → V) →ₗ[F] V :=
-  if h : 0 < k ∧ k ≤ n then LinearMap.proj ⟨k-1, by omega⟩ else 0
+  if h : 0 < k ∧ k ≤ n then
+    LinearMap.proj ⟨k-1, Nat.lt_of_lt_of_le (Nat.sub_lt h.1 Nat.one_pos) h.2⟩
+  else 0
 
 /-- Horizontal path adjacency, acting on a row of the board. -/
 def adjacent (n : ℕ) : Module.End F (Row n) :=
